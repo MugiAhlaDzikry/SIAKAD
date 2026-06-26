@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import Modal from './Modal';
 import * as XLSX from 'xlsx';
+import { UploadCloud, FileSpreadsheet, AlertCircle, Download } from 'lucide-react';
 
 export default function ImportModal({ isOpen, onClose, onImport, title, expectedColumns, sampleData }) {
   const [file, setFile] = useState(null);
@@ -71,24 +72,60 @@ export default function ImportModal({ isOpen, onClose, onImport, title, expected
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title}>
       <div className="form-group">
-        <label>Pilih File Excel (.xlsx / .xls)</label>
-        <input 
-          type="file" 
-          accept=".xlsx, .xls" 
-          onChange={handleFileChange}
-          ref={fileInputRef}
-          className="form-control"
-          style={{ padding: '8px' }}
-        />
-        <div style={{ marginTop: '10px', fontSize: '13px', color: 'var(--gray-500)' }}>
-          Kolom yang wajib ada: <strong>{expectedColumns.join(', ')}</strong>
-          <br/>
+        <div style={{
+          border: file ? '2px solid var(--primary)' : '2px dashed var(--primary)',
+          borderRadius: '16px',
+          padding: '40px 24px',
+          textAlign: 'center',
+          background: file ? 'var(--surface-solid)' : 'var(--primary-light)',
+          cursor: 'pointer',
+          position: 'relative',
+          transition: 'var(--transition-fast)'
+        }}>
+          <input 
+            type="file" 
+            accept=".xlsx, .xls" 
+            onChange={handleFileChange}
+            ref={fileInputRef}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              opacity: 0,
+              cursor: 'pointer'
+            }}
+          />
+          <div style={{ pointerEvents: 'none' }}>
+            {file ? (
+              <FileSpreadsheet size={48} color="var(--primary)" style={{ margin: '0 auto 16px' }} />
+            ) : (
+              <UploadCloud size={48} color="var(--primary)" style={{ margin: '0 auto 16px' }} />
+            )}
+            <h4 style={{ fontSize: '16px', fontWeight: '700', color: file ? 'var(--text-primary)' : 'var(--primary)', marginBottom: '8px' }}>
+              {file ? file.name : "Klik atau seret file Excel ke sini"}
+            </h4>
+            <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+              {file ? `${(file.size / 1024).toFixed(2)} KB` : "Format yang didukung: .xlsx, .xls"}
+            </p>
+          </div>
+        </div>
+
+        <div style={{ marginTop: '20px', fontSize: '14px', color: 'var(--text-secondary)', background: 'var(--bg-main)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', marginBottom: '16px' }}>
+            <AlertCircle size={20} color="var(--warning)" style={{ flexShrink: 0 }} />
+            <div>
+              Pastikan baris pertama pada file Excel berisi header kolom berikut:<br/>
+              <strong style={{ color: 'var(--text-primary)', display: 'block', marginTop: '4px' }}>{expectedColumns.join(', ')}</strong>
+            </div>
+          </div>
           <button 
             type="button" 
             onClick={handleDownloadTemplate}
-            style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', padding: '4px 0', fontWeight: '600' }}
+            className="btn btn-secondary"
+            style={{ width: '100%', justifyContent: 'center' }}
           >
-            Download Template Contoh
+            <Download size={18} /> Download Template Excel
           </button>
         </div>
       </div>
