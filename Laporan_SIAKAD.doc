@@ -1,0 +1,95 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>Laporan Pengembangan Proyek SIAKAD</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; font-size: 12pt; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; }
+        h2 { font-size: 14pt; margin-top: 18pt; margin-bottom: 6pt; font-weight: bold; }
+        h3 { font-size: 12pt; margin-top: 12pt; margin-bottom: 6pt; font-weight: bold; }
+        p { margin-bottom: 10pt; line-height: 1.5; text-align: justify; }
+        ul, ol { margin-top: 0; margin-bottom: 10pt; }
+        li { margin-bottom: 4pt; text-align: justify; line-height: 1.5; }
+        .code { font-family: 'Courier New', monospace; background: #f4f4f4; padding: 2px 4px; }
+    </style>
+</head>
+<body>
+    <h1>LAPORAN PENGEMBANGAN PROYEK<br/>SISTEM INFORMASI AKADEMIK (SIAKAD)</h1>
+    <br/>
+    
+    <h2>1. Pendahuluan</h2>
+    <p>Proyek ini merupakan pengembangan purwarupa Sistem Informasi Akademik (SIAKAD) modern berbasis Cloud. Aplikasi ini dirancang untuk memudahkan institusi pendidikan dalam mengelola data master akademik, seperti data mahasiswa, kurikulum (mata kuliah), serta sistem rekapitulasi nilai akhir mahasiswa.</p>
+
+    <h2>2. Spesifikasi Teknologi</h2>
+    <p>Pengembangan aplikasi ini menggunakan tumpukan teknologi modern (Modern Tech Stack) sebagai berikut:</p>
+    <ul>
+        <li><strong>Frontend Framework</strong>: Next.js (React.js) dengan kapabilitas SSR (Server-Side Rendering) dan Client Components.</li>
+        <li><strong>Backend & Database</strong>: Supabase (PostgreSQL) sebagai penyedia Database-as-a-Service (DBaaS) dan sistem Autentikasi terpusat.</li>
+        <li><strong>Styling</strong>: Native CSS3 dengan arsitektur variabel dinamis dan tema "Vibrant Aurora" (menggunakan efek Glassmorphism & Ambient Gradients).</li>
+        <li><strong>Manajemen Ikon</strong>: Pustaka <i>lucide-react</i> untuk menghasilkan ikon vektor yang tajam dan seragam.</li>
+        <li><strong>Pemrosesan Dokumen</strong>: Pustaka <i>xlsx</i> untuk kapabilitas baca dan tulis dokumen Excel secara langsung melalui browser.</li>
+    </ul>
+
+    <h2>3. Fitur Utama yang Diimplementasikan</h2>
+    <p>Sistem ini telah dilengkapi dengan fitur-fitur komprehensif untuk mendukung operasional akademik:</p>
+
+    <h3>A. Keamanan & Autentikasi</h3>
+    <ul>
+        <li>Sistem Login terpusat menggunakan <strong>Supabase Auth</strong>.</li>
+        <li>Proteksi rute (Protected Routes) yang secara otomatis memblokir akses pengguna tak dikenal (unauthorized) untuk masuk ke dalam halaman dashboard.</li>
+    </ul>
+
+    <h3>B. Dashboard Analitik</h3>
+    <ul>
+        <li>Panel statistik waktu nyata yang menampilkan total mahasiswa aktif, jumlah mata kuliah, dan rata-rata metrik (seperti Rata-Rata IPK).</li>
+        <li>Visualisasi berbasis indikator batang (bar indicator) untuk menampilkan persebaran/distribusi mahasiswa berdasarkan jurusan.</li>
+    </ul>
+
+    <h3>C. Manajemen Data Master (CRUD)</h3>
+    <ol>
+        <li><strong>Data Mahasiswa</strong>: Fitur Tambah, Edit, Hapus, dan Pencarian data berdasarkan parameter NIM atau Nama.</li>
+        <li><strong>Data Mata Kuliah</strong>: Pengelolaan daftar kurikulum akademik dan pembebanan SKS.</li>
+        <li><strong>Data Nilai</strong>: Pencatatan nilai akhir mahasiswa yang dilengkapi dengan sistem konversi otomatis dari Nilai Angka (skala 0-100) menjadi Nilai Huruf (A-E).</li>
+    </ol>
+
+    <h3>D. Impor & Ekspor Data (Excel)</h3>
+    <ul>
+        <li><strong>Impor Massal (Upload)</strong>: Kemampuan untuk mengunggah ratusan baris data mahasiswa dan mata kuliah secara serentak menggunakan file Excel (.xlsx / .xls). Modul ini dilengkapi dengan area Drag & Drop interaktif dan fitur validasi struktur header kolom.</li>
+        <li><strong>Ekspor Template</strong>: Pengguna dapat mengunduh template format Excel kosong agar pengisian data lebih terstandarisasi sebelum diunggah.</li>
+    </ul>
+
+    <h3>E. Backup Data & Keamanan</h3>
+    <ul>
+        <li>Modul pencadangan data khusus (Backup Modul) yang memungkinkan administrator sistem untuk mengunduh keseluruhan tabel database secara lengkap dalam format murni <strong>JSON</strong> (untuk kepentingan migrasi/replikasi sistem) maupun format <strong>CSV</strong> (agar mudah dibaca dan diolah kembali di Microsoft Excel).</li>
+    </ul>
+
+    <h3>F. Responsivitas Layar (Mobile-Friendly)</h3>
+    <ul>
+        <li>Sistem Layout Liquid dan arsitektur Flexbox/Grid memastikan aplikasi menyesuaikan diri di berbagai ukuran layar Smartphone (Mobile), Tablet, maupun layar Desktop.</li>
+        <li>Implementasi Hamburger Menu dinamis dengan transisi geser mulus (smooth sliding) khusus untuk menavigasi aplikasi di perangkat genggam berlayar kecil.</li>
+    </ul>
+
+    <h2>4. Skema Database (Supabase PostgreSQL)</h2>
+    <p>Aplikasi ini didukung oleh tiga entitas tabel utama dengan relasi hierarkis:</p>
+    <ol>
+        <li><strong>mahasiswa</strong>: Menyimpan identitas unik mahasiswa meliputi ID, NIM, Nama, Email, Jurusan, Angkatan, dan Status Akademik.</li>
+        <li><strong>mata_kuliah</strong>: Menyimpan referensi mata kuliah meliputi ID, Kode MK, Nama, SKS, dan Semester tempuh.</li>
+        <li><strong>nilai</strong>: Berfungsi sebagai tabel transaksional yang menghubungkan <i>mahasiswa_id</i> dan <i>mata_kuliah_id</i> dengan atribut tambahan berupa Nilai Angka dan kalkulasi Nilai Huruf.</li>
+    </ol>
+
+    <h2>5. Tantangan Teknis & Solusi</h2>
+    <p>Selama siklus pengembangan (development), terdapat beberapa isu teknis yang sempat muncul dan berhasil diselesaikan dengan baik:</p>
+    <ul>
+        <li><strong>CSS Layout Blowout</strong>: Terjadi pemotongan layar di versi mobile (Overflow) akibat rentang tabel data yang terlalu lebar. <strong>Solusi:</strong> Diatasi dengan menginjeksi properti <span class="code">min-width: 0</span> pada flex container utama agar tabel dapat digeser secara horizontal (overflow-x).</li>
+        <li><strong>Vercel "Failed to Fetch"</strong>: Aplikasi sempat mengalami kegagalan saat mencoba terhubung ke database ketika di-deploy ke server komputasi awan Vercel. <strong>Solusi:</strong> Melakukan sinkronisasi manual atas Environment Variables (NEXT_PUBLIC_SUPABASE_URL dan parameter rahasia lainnya) di pengaturan server proyek Vercel agar server dapat membangun ulang koneksinya dengan aman.</li>
+        <li><strong>Next.js Hydration Error</strong>: Muncul pesan error perenderan di mode Development karena adanya intervensi dari ekstensi Google Chrome. <strong>Solusi:</strong> Karena ini murni limitasi browser lokal di mode pengembang dan tidak akan mempengaruhi aplikasi di fase produksi (Production), solusinya adalah pengabaian visual (Dismiss) atau pengujian ulang menggunakan Incognito Mode.</li>
+    </ul>
+
+    <h2>6. Penutup</h2>
+    <p>Purwarupa SIAKAD v1 ini telah berhasil dibangun, melalui tahap uji coba secara lokal, hingga berhasil di-deploy ke jaringan internet terbuka menggunakan platform Vercel. Kode sumber (source code) aplikasi juga telah terintegrasi sepenuhnya dengan sistem manajemen versi GitHub sebagai rekam jejak. Secara teknis, aplikasi ini telah memiliki fondasi basis data dan tampilan yang kokoh untuk mendukung skalabilitas pengembangan lebih lanjut di masa mendatang.</p>
+
+    <br/><br/>
+    <hr/>
+    <p style="text-align: center; font-size: 10pt; font-style: italic;">Laporan Proyek SIAKAD - Disusun sebagai pemenuhan Tugas Mata Kuliah.</p>
+</body>
+</html>
